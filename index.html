@@ -27,10 +27,7 @@
   </header>
 
   <main class="wadah-form">
-    <section id="form-pendaftaran" class="kartu-form">
-      <h2 class="judul-oranye">Pendaftaran Pengunjung</h2>
-      <p>Lengkapi data kunjungan berikut sebelum menjelajah wisata dan kuliner.</p>
-<section class="ajakan-liburan">
+    <section class="ajakan-liburan">
       <h2 class="judul-oranye">Saatnya Menepi &amp; Menikmati Liburan Daerah</h2>
       <p class="teks-ajakan">
         Lepaskan sejenak rutinitas harian dan sambut waktu santai bersama keluarga atau sahabat. Melalui portal ini, kamu bisa merencanakan perjalanan yang berkesan mulai dari menyusuri pesona alam daerah hingga mencicipi hidangan khas lokal yang menggugah selera sebelum mengisi data kunjungan di bawah.
@@ -53,48 +50,54 @@
         </article>
       </div>
     </section>
-      <form id="formPengunjung">
+
+    <section id="form-pendaftaran" class="kartu-form">
+      <h2 class="judul-oranye">Pendaftaran Pengunjung</h2>
+      <p>Lengkapi data kunjungan berikut sebelum menjelajah wisata dan kuliner.</p>
+
+      <form id="formKunjungan">
         <div class="field-group">
-          <label for="nama">Nama Pengunjung</label>
+          <label for="namaPengunjung">Nama Pengunjung</label>
           <span class="keterangan-isian">Keterangan: Isikan nama lengkap Anda sesuai identitas.</span>
-          <input type="text" id="nama" required placeholder="Contoh: Reyza Hanafi">
+          <input type="text" id="namaPengunjung" name="namaPengunjung" required placeholder="Contoh: Reyza Hanafi">
         </div>
 
         <div class="field-group">
-          <label for="tujuan">Tujuan Kunjungan</label>
-          <span class="keterangan-isian">Keterangan: Pilih kategori utama yang ingin Anda kunjungi.</span>
-          <select id="tujuan" required>
-            <option value="Wisata Daerah">Wisata Daerah</option>
-            <option value="Kuliner Daerah">Kuliner Daerah</option>
+          <label for="emailPengunjung">Email</label>
+          <span class="keterangan-isian">Keterangan: Masukkan alamat email untuk konfirmasi.</span>
+          <input type="email" id="emailPengunjung" name="emailPengunjung" required placeholder="nama@email.com">
+        </div>
+
+        <div class="field-group">
+          <label for="tanggalKunjungan">Tanggal Kunjungan</label>
+          <span class="keterangan-isian">Keterangan: Pilih rencana tanggal kunjungan Anda.</span>
+          <input type="date" id="tanggalKunjungan" name="tanggalKunjungan" required>
+        </div>
+
+        <div class="field-group">
+          <label for="pilihanDestinasi">Pilih Destinasi</label>
+          <span class="keterangan-isian">Keterangan: Pilih destinasi sesuai daftar wisata yang tersedia.</span>
+          <select id="pilihanDestinasi" name="pilihanDestinasi" required>
+            <option value="">-- Memuat daftar destinasi... --</option>
           </select>
         </div>
 
         <div class="field-group">
-          <label for="jumlah">Jumlah Pengunjung</label>
+          <label for="jumlahOrang">Jumlah Pengunjung</label>
           <span class="keterangan-isian">Keterangan: Masukkan jumlah orang yang ikut berkunjung.</span>
-          <input type="number" id="jumlah" min="1" value="1" required>
+          <input type="number" id="jumlahOrang" name="jumlahOrang" min="1" value="1" required>
         </div>
 
         <div style="margin-top: 18px;">
           <button type="submit" class="tombol-oranye">Kirim Data</button>
+          <button type="reset" class="tombol-sekunder">Reset</button>
         </div>
-
-        <p id="hasilDaftar" class="hasil-daftar"></p>
       </form>
+
+      <div id="hasilPendaftaran" class="kotak-hasil" aria-live="polite" hidden></div>
     </section>
   </main>
 
-  <script>
-    document.getElementById("formPengunjung").addEventListener("submit", function (e) {
-      e.preventDefault();
-      const nama = document.getElementById("nama").value;
-      const tujuan = document.getElementById("tujuan").value;
-      const jumlah = document.getElementById("jumlah").value;
-      document.getElementById("hasilDaftar").textContent =
-        "Data tersimpan untuk " + nama + " (" + jumlah + " orang) dengan tujuan " + tujuan + ".";
-      this.reset();
-    });
-  </script>
-
+  <script src="js/form-kunjungan.js"></script>
 </body>
 </html>
