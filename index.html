@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda — Portal Wisata &amp; Kuliner Daerah</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="index.html" class="brand-nama">Wisata &amp; Kuliner</a>
+    <ul class="nav-menu">
+      <li><a href="index.html" class="aktif">Beranda</a></li>
+      <li><a href="destinasi.html">Destinasi</a></li>
+      <li><a href="kuliner.html">Kuliner</a></li>
+      <li><a href="kontak.html">Kontak</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero-pantai">
+    <div class="hero-kartu">
+      <h1 class="judul-oranye">Portal Wisata &amp; Kuliner Daerah</h1>
+      <p class="subjudul-hero">Temukan keindahan wisata daerah serta ragam kuliner khas lokal dalam satu halaman beranda.</p>
+      <a href="#form-pendaftaran" class="tombol-oranye">Daftar Pengunjung</a>
+    </div>
+  </header>
+
+  <main class="wadah-form">
+    <section id="form-pendaftaran" class="kartu-form">
+      <h2 class="judul-oranye">Pendaftaran Pengunjung</h2>
+      <p>Lengkapi data kunjungan berikut sebelum menjelajah wisata dan kuliner.</p>
+
+      <form id="formPengunjung">
+        <div class="field-group">
+          <label for="nama">Nama Pengunjung</label>
+          <span class="keterangan-isian">Keterangan: Isikan nama lengkap Anda sesuai identitas.</span>
+          <input type="text" id="nama" required placeholder="Contoh: Reyza Hanafi">
+        </div>
+
+        <div class="field-group">
+          <label for="tujuan">Tujuan Kunjungan</label>
+          <span class="keterangan-isian">Keterangan: Pilih kategori utama yang ingin Anda kunjungi.</span>
+          <select id="tujuan" required>
+            <option value="Wisata Daerah">Wisata Daerah</option>
+            <option value="Kuliner Daerah">Kuliner Daerah</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="jumlah">Jumlah Pengunjung</label>
+          <span class="keterangan-isian">Keterangan: Masukkan jumlah orang yang ikut berkunjung.</span>
+          <input type="number" id="jumlah" min="1" value="1" required>
+        </div>
+
+        <div style="margin-top: 18px;">
+          <button type="submit" class="tombol-oranye">Kirim Data</button>
+        </div>
+
+        <p id="hasilDaftar" class="hasil-daftar"></p>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById("formPengunjung").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const nama = document.getElementById("nama").value;
+      const tujuan = document.getElementById("tujuan").value;
+      const jumlah = document.getElementById("jumlah").value;
+      document.getElementById("hasilDaftar").textContent =
+        "Data tersimpan untuk " + nama + " (" + jumlah + " orang) dengan tujuan " + tujuan + ".";
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>
