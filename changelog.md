@@ -1,0 +1,1 @@
+saya membuat web index (halaman beranda) mengubah tampilan gambar background , ngasih data JS ke masing masing masing halaman , dn nambahin foto foto yng diperlukan di folder image
