@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kuliner Daerah — Portal Wisata &amp; Kuliner Daerah</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="kuliner.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <a href="index.html" class="brand-nama">Wisata &amp; Kuliner</a>
+      <ul class="nav-menu">
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="destinasi.html">Destinasi</a></li>
+        <li><a href="kuliner.html" class="aktif">Kuliner</a></li>
+        <li><a href="kontak.html">Kontak</a></li>
+      </ul>
+    </nav>
+
+    <header class="hero-kuliner">
+      <div class="hero-kuliner-overlay">
+        <div class="hero-kuliner-konten">
+          <span class="badge-hero">Jelajah Rasa Nusantara &amp; Daerah</span>
+          <h1>Kuliner Khas &amp; Paket Tour Rasa</h1>
+          <p>
+            Temukan hidangan legendaris, jajanan tradisional, hingga minuman
+            penyegar khas daerah. Klik setiap menu untuk membaca deskripsi
+            lengkapnya atau langsung pesan paket tour kuliner.
+          </p>
+          <div class="hero-aksi">
+            <a href="#katalog-kuliner" class="tombol-utama">Jelajahi Menu</a>
+            <a href="#form-tour-kuliner" class="tombol-garis"
+              >Daftar Tour Kuliner</a
+            >
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="wadah-kuliner">
+      <!-- Filter & Pencarian -->
+      <section
+        id="katalog-kuliner"
+        class="seksi-filter"
+        aria-label="Filter dan Pencarian Kuliner"
+      >
+        <div class="toolbar-kuliner">
+          <div
+            class="kelompok-filter"
+            role="group"
+            aria-label="Filter kategori kuliner"
+          >
+            <button
+              type="button"
+              class="btn-filter aktif"
+              data-kategori="Semua"
+            >
+              Semua
+            </button>
+            <button
+              type="button"
+              class="btn-filter"
+              data-kategori="Makanan Berat"
+            >
+              Makanan Berat
+            </button>
+            <button
+              type="button"
+              class="btn-filter"
+              data-kategori="Camilan & Jajanan"
+            >
+              Camilan &amp; Jajanan
+            </button>
+            <button
+              type="button"
+              class="btn-filter"
+              data-kategori="Minuman & Penutup"
+            >
+              Minuman &amp; Penutup
+            </button>
+          </div>
+
+          <div class="kotak-cari">
+            <label for="inputCariKuliner" class="sr-only">Cari kuliner</label>
+            <input
+              type="search"
+              id="inputCariKuliner"
+              placeholder="Cari nama kuliner, daerah, atau bahan..."
+              autocomplete="off"
+            />
+          </div>
+        </div>
+
+        <p id="infoJumlahKuliner" class="info-jumlah">
+          Menampilkan 8 kuliner pilihan
+        </p>
+      </section>
+
+      <!-- Grid Katalog Kuliner -->
+      <section aria-label="Daftar Kuliner">
+        <div id="gridKuliner" class="grid-kuliner"></div>
+        <div id="pesanKosongKuliner" class="pesan-kosong" hidden>
+          <h3>Kuliner tidak ditemukan</h3>
+          <p>
+            Coba gunakan kata kunci lain atau pilih kategori
+            <strong>Semua</strong>.
+          </p>
+          <button type="button" id="btnResetFilter" class="tombol-utama">
+            Tampilkan Semua Kuliner
+          </button>
+        </div>
+      </section>
+
+      <!-- Form Tour Wisata Kuliner -->
+      <section id="form-tour-kuliner" class="seksi-tour-kuliner">
+        <div class="tour-header">
+          <span class="badge-seksi">Reservasi Rombongan &amp; Individu</span>
+          <h2>Form Pendaftaran Tour Wisata Kuliner</h2>
+          <p>
+            Ikuti pendampingan wisata kuliner terarah ke sentra kuliner pilihan,
+            lengkap dengan panduan rute, estimasi biaya cicip menu, dan
+            konfirmasi instan.
+          </p>
+        </div>
+
+        <div class="grid-tour-layout">
+          <form id="formTourKuliner" class="form-tour" novalidate>
+            <div class="baris-dua">
+              <div class="field-tour">
+                <label for="namaPesertaTour">Nama Lengkap Peserta</label>
+                <input
+                  type="text"
+                  id="namaPesertaTour"
+                  name="namaPesertaTour"
+                  placeholder="Contoh: Raka Pratama"
+                  required
+                />
+              </div>
+
+              <div class="field-tour">
+                <label for="kontakPesertaTour">No. WhatsApp / Email</label>
+                <input
+                  type="text"
+                  id="kontakPesertaTour"
+                  name="kontakPesertaTour"
+                  placeholder="0812xxxx atau email@contoh.com"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="baris-dua">
+              <div class="field-tour">
+                <label for="tanggalTourKuliner">Tanggal Tour</label>
+                <input
+                  type="date"
+                  id="tanggalTourKuliner"
+                  name="tanggalTourKuliner"
+                  required
+                />
+              </div>
+
+              <div class="field-tour">
+                <label for="sesiTourKuliner">Waktu / Sesi Tour</label>
+                <select id="sesiTourKuliner" name="sesiTourKuliner" required>
+                  <option value="Pagi (08.00 - 11.30 WIB)">
+                    Pagi (08.00 - 11.30 WIB)
+                  </option>
+                  <option value="Siang (12.00 - 15.30 WIB)">
+                    Siang (12.00 - 15.30 WIB)
+                  </option>
+                  <option value="Sore & Malam (16.00 - 20.30 WIB)">
+                    Sore &amp; Malam (16.00 - 20.30 WIB)
+                  </option>
+                </select>
+              </div>
+            </div>
+
+            <div class="baris-dua">
+              <div class="field-tour">
+                <label for="pilihanKulinerTour"
+                  >Fokus Kuliner / Rute Tour</label
+                >
+                <select
+                  id="pilihanKulinerTour"
+                  name="pilihanKulinerTour"
+                  required
+                >
+                  <option value="">-- Memuat pilihan kuliner... --</option>
+                </select>
+              </div>
+
+              <div class="field-tour">
+                <label for="jumlahPesertaTour">Jumlah Peserta (Orang)</label>
+                <input
+                  type="number"
+                  id="jumlahPesertaTour"
+                  name="jumlahPesertaTour"
+                  min="1"
+                  max="30"
+                  value="2"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="field-tour">
+              <label for="catatanAlergiTour"
+                >Catatan Preferensi / Alergi Makanan (Opsional)</label
+              >
+              <textarea
+                id="catatanAlergiTour"
+                name="catatanAlergiTour"
+                rows="3"
+                placeholder="Contoh: Tidak terlalu pedas, alergi kacang, atau butuh akses kursi roda..."
+              ></textarea>
+            </div>
+
+            <div class="aksi-form-tour">
+              <button type="submit" class="tombol-utama">
+                Daftar Tour Kuliner
+              </button>
+              <button type="reset" class="tombol-sekunder" id="btnResetTour">
+                Bersihkan Form
+              </button>
+            </div>
+          </form>
+
+          <aside
+            class="panel-estimasi-tour"
+            aria-label="Ringkasan Estimasi Tour"
+          >
+            <h3>Estimasi Paket Tour</h3>
+            <p class="sub-estimasi">
+              Tarif pemandu &amp; rute cicip kuliner per peserta dihitung
+              otomatis.
+            </p>
+
+            <div class="rincian-biaya">
+              <div class="item-biaya">
+                <span>Menu Terpilih</span>
+                <strong id="estimasiNamaKuliner">-</strong>
+              </div>
+              <div class="item-biaya">
+                <span>Tarif Tour / Orang</span>
+                <strong id="estimasiTarifSatuan">Rp0</strong>
+              </div>
+              <div class="item-biaya">
+                <span>Jumlah Peserta</span>
+                <strong id="estimasiJumlahOrang">2 orang</strong>
+              </div>
+              <div class="item-biaya total-biaya">
+                <span>Perkiraan Total</span>
+                <strong id="estimasiTotalBiaya">Rp0</strong>
+              </div>
+            </div>
+
+            <div
+              id="hasilTourKuliner"
+              class="hasil-tour"
+              aria-live="polite"
+              hidden
+            ></div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <!-- Modal Deskripsi Kuliner Saat Diklik -->
+    <div
+      id="modalKuliner"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalJudulKuliner"
+      hidden
+    >
+      <div class="modal-dialog-kuliner">
+        <button
+          type="button"
+          id="tutupModalKuliner"
+          class="modal-tutup"
+          aria-label="Tutup deskripsi kuliner"
+        >
+          &times;
+        </button>
+        <div class="modal-gambar-wrap">
+          <img id="modalGambarKuliner" src="" alt="" />
+          <span id="modalKategoriKuliner" class="badge-modal"></span>
+        </div>
+        <div class="modal-body-kuliner">
+          <div class="modal-meta-atas">
+            <span id="modalDaerahKuliner" class="meta-daerah"></span>
+            <span id="modalHargaKuliner" class="meta-harga"></span>
+          </div>
+          <h2 id="modalJudulKuliner"></h2>
+          <p id="modalDeskripsiSingkat" class="modal-lead"></p>
+
+          <div class="modal-seksi">
+            <h3>Cerita &amp; Cita Rasa</h3>
+            <p id="modalCeritaKuliner"></p>
+          </div>
+
+          <div class="modal-seksi">
+            <h3>Komposisi Utama &amp; Pelengkap</h3>
+            <ul id="modalKomposisiKuliner" class="daftar-komposisi"></ul>
+          </div>
+
+          <div class="modal-info-bawah">
+            <div>
+              <strong>Sentra / Lokasi:</strong>
+              <span id="modalLokasiKuliner"></span>
+            </div>
+            <div>
+              <strong>Jam Favorit:</strong>
+              <span id="modalJamKuliner"></span>
+            </div>
+          </div>
+
+          <div class="modal-aksi">
+            <button type="button" id="btnPilihUntukTour" class="tombol-utama">
+              Masukkan ke Form Tour Kuliner
+            </button>
+            <button type="button" id="btnTutupBawah" class="tombol-sekunder">
+              Tutup
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/kuliner.js"></script>
+  </body>
+</html>
