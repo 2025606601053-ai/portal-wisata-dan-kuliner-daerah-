@@ -1,0 +1,629 @@
+:root {
+  --oranye-utama: #ea580c;
+  --oranye-gelap: #c2410c;
+  --oranye-lembut: #fff7ed;
+  --border-hangat: #fed7aa;
+  --teks-utama: #1f2937;
+  --teks-sekunder: #4b5563;
+  --permukaan: #ffffff;
+  --latar-halus: #faf8f5;
+  --hijau-wa: #15803d;
+  --hijau-wa-gelap: #166534;
+  --bayangan-kartu: 0 10px 25px rgba(31, 41, 55, 0.08);
+  --bayangan-angkat: 0 16px 32px rgba(234, 88, 12, 0.15);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Hero Kontak dengan Foto Barisan Pemandu Wisata */
+.hero-kontak {
+  position: relative;
+  min-height: 360px;
+  background:
+    linear-gradient(
+      125deg,
+      rgba(28, 25, 23, 0.84) 0%,
+      rgba(124, 45, 18, 0.72) 58%,
+      rgba(234, 88, 12, 0.68) 100%
+    ),
+    url("images/barisan-pemandu-wisata.jpg") center top / cover no-repeat;
+  color: #ffffff;
+  padding: 56px 24px;
+  display: flex;
+  align-items: center;
+}
+
+.hero-kontak-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.badge-kontak-hero {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.hero-kontak-inner h1 {
+  font-size: clamp(2rem, 4vw, 2.9rem);
+  line-height: 1.15;
+  margin-bottom: 12px;
+}
+
+.hero-kontak-inner p {
+  max-width: 680px;
+  font-size: 1.03rem;
+  line-height: 1.65;
+  color: #f5f5f4;
+  margin-bottom: 24px;
+}
+
+.hero-kontak-aksi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.tombol-utama {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background-color: var(--oranye-utama);
+  color: #ffffff;
+  border: 2px solid var(--oranye-utama);
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.tombol-utama:hover {
+  background-color: var(--oranye-gelap);
+  border-color: var(--oranye-gelap);
+  transform: translateY(-1px);
+}
+
+.tombol-sekunder {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background-color: #ffffff;
+  color: var(--teks-utama);
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.tombol-sekunder:hover {
+  background-color: #f9fafb;
+  border-color: #9ca3af;
+}
+
+.tombol-garis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  color: #ffffff;
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.tombol-garis:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+.tombol-wa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background-color: var(--hijau-wa);
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 9px 14px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.tombol-wa:hover {
+  background-color: var(--hijau-wa-gelap);
+}
+
+/* Wadah Utama */
+.wadah-kontak {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 36px 24px 72px;
+}
+
+/* Kartu Info Cepat */
+.grid-info-cepat {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 44px;
+}
+
+.kartu-info-cepat {
+  background: var(--permukaan);
+  border: 1px solid var(--border-hangat);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: var(--bayangan-kartu);
+}
+
+.label-info {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--oranye-utama);
+  margin-bottom: 6px;
+}
+
+.kartu-info-cepat h2 {
+  font-size: 1.25rem;
+  margin-bottom: 6px;
+  color: var(--teks-utama);
+}
+
+.kartu-info-cepat p {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--teks-sekunder);
+}
+
+/* Direktori Pemandu */
+.seksi-pemandu {
+  margin-bottom: 56px;
+}
+
+.seksi-kepala {
+  margin-bottom: 20px;
+}
+
+.badge-seksi {
+  display: inline-block;
+  background: var(--oranye-lembut);
+  color: var(--oranye-utama);
+  border: 1px solid var(--border-hangat);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.seksi-kepala h2 {
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  color: var(--teks-utama);
+  margin-bottom: 6px;
+}
+
+.seksi-kepala p {
+  color: var(--teks-sekunder);
+  font-size: 0.95rem;
+}
+
+.toolbar-pemandu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  background: var(--permukaan);
+  border: 1px solid #ece7e1;
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-bottom: 22px;
+  box-shadow: var(--bayangan-kartu);
+}
+
+.kelompok-filter-pemandu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn-filter-pemandu {
+  background: var(--latar-halus);
+  color: var(--teks-utama);
+  border: 1px solid #e5e7eb;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-filter-pemandu:hover {
+  border-color: var(--oranye-utama);
+  color: var(--oranye-utama);
+}
+
+.btn-filter-pemandu.aktif {
+  background: var(--oranye-utama);
+  border-color: var(--oranye-utama);
+  color: #ffffff;
+}
+
+.kotak-cari-pemandu input {
+  min-width: 250px;
+  padding: 9px 13px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  font-size: 0.9rem;
+  color: var(--teks-utama);
+}
+
+.kotak-cari-pemandu input:focus {
+  outline: none;
+  border-color: var(--oranye-utama);
+  box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.14);
+}
+
+/* Grid Kartu Pemandu */
+.grid-pemandu {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 20px;
+}
+
+.kartu-pemandu {
+  background: var(--permukaan);
+  border: 1px solid #ece7e1;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: var(--bayangan-kartu);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.kartu-pemandu:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--bayangan-angkat);
+  border-color: var(--border-hangat);
+}
+
+.pemandu-atas {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.avatar-pemandu {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--oranye-lembut);
+  border: 1px solid var(--border-hangat);
+  color: var(--oranye-utama);
+  font-weight: 700;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pemandu-identitas h3 {
+  font-size: 1.08rem;
+  color: var(--teks-utama);
+  margin-bottom: 3px;
+}
+
+.badge-bidang {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--oranye-gelap);
+  background: var(--oranye-lembut);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.pemandu-tugas {
+  font-size: 0.89rem;
+  line-height: 1.55;
+  color: var(--teks-sekunder);
+  margin-top: 10px;
+}
+
+.kotak-nomor-pemandu {
+  background: var(--latar-halus);
+  border: 1px dashed #d1d5db;
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.kotak-nomor-pemandu span {
+  color: var(--teks-sekunder);
+  font-size: 0.82rem;
+}
+
+.kotak-nomor-pemandu strong {
+  color: var(--teks-utama);
+  font-variant-numeric: tabular-nums;
+}
+
+.aksi-kartu-pemandu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.aksi-kartu-pemandu .tombol-wa,
+.aksi-kartu-pemandu .tombol-sekunder {
+  flex: 1;
+  min-width: 110px;
+  padding: 8px 12px;
+  font-size: 0.84rem;
+}
+
+.btn-pilih-form {
+  width: 100%;
+  background: var(--oranye-lembut);
+  color: var(--oranye-gelap);
+  border: 1px solid var(--border-hangat);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.btn-pilih-form:hover {
+  background: var(--oranye-utama);
+  color: #ffffff;
+  border-color: var(--oranye-utama);
+}
+
+.pesan-kosong-pemandu {
+  text-align: center;
+  background: var(--oranye-lembut);
+  border: 1px solid var(--border-hangat);
+  border-radius: 14px;
+  padding: 32px 20px;
+}
+
+.pesan-kosong-pemandu h3 {
+  margin-bottom: 6px;
+}
+
+.pesan-kosong-pemandu p {
+  margin-bottom: 16px;
+  color: var(--teks-sekunder);
+}
+
+/* Seksi Form Kontak Pemandu */
+.seksi-form-kontak {
+  display: grid;
+  grid-template-columns: 0.95fr 1.25fr;
+  gap: 24px;
+  align-items: start;
+  background: var(--latar-halus);
+  border: 1px solid var(--border-hangat);
+  border-radius: 20px;
+  padding: 30px 26px;
+}
+
+.form-kontak-intro h2 {
+  font-size: clamp(1.4rem, 2.8vw, 1.9rem);
+  color: var(--teks-utama);
+  margin-bottom: 8px;
+}
+
+.form-kontak-intro p {
+  color: var(--teks-sekunder);
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+.kotak-panduan-kontak {
+  background: var(--permukaan);
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.kotak-panduan-kontak h3 {
+  font-size: 1rem;
+  margin-bottom: 10px;
+  color: var(--teks-utama);
+}
+
+.kotak-panduan-kontak ol {
+  padding-left: 18px;
+  color: var(--teks-sekunder);
+  font-size: 0.89rem;
+  line-height: 1.6;
+}
+
+.kotak-panduan-kontak li {
+  margin-bottom: 6px;
+}
+
+.form-kontak-panel {
+  background: var(--permukaan);
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: var(--bayangan-kartu);
+}
+
+.baris-dua-kontak {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.field-kontak {
+  margin-bottom: 16px;
+}
+
+.field-kontak label {
+  display: block;
+  font-size: 0.89rem;
+  font-weight: 600;
+  color: var(--teks-utama);
+  margin-bottom: 6px;
+}
+
+.field-kontak input,
+.field-kontak select,
+.field-kontak textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  font-family: inherit;
+  font-size: 0.92rem;
+  color: var(--teks-utama);
+  background: #ffffff;
+}
+
+.field-kontak input:focus,
+.field-kontak select:focus,
+.field-kontak textarea:focus {
+  outline: none;
+  border-color: var(--oranye-utama);
+  box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.14);
+}
+
+.aksi-kontak {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hasil-kontak {
+  margin-top: 20px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.hasil-kontak.sukses {
+  background: #fff7ed;
+  border: 1px solid #fdba74;
+  color: var(--teks-utama);
+}
+
+.hasil-kontak.sukses h3 {
+  color: var(--oranye-gelap);
+  font-size: 1.05rem;
+  margin-bottom: 6px;
+}
+
+.hasil-kontak.error {
+  background: #fef2f2;
+  border: 1px solid #fca5a5;
+  color: #991b1b;
+}
+
+.hasil-kontak ul {
+  margin: 10px 0 14px;
+  padding-left: 18px;
+}
+
+.hasil-kontak li {
+  margin-bottom: 4px;
+}
+
+/* Toast Notifikasi */
+.toast-notif {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  background: #1c1917;
+  color: #ffffff;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+  z-index: 1000;
+}
+
+.toast-notif[hidden] {
+  display: none;
+}
+
+/* Responsif */
+@media (max-width: 900px) {
+  .grid-info-cepat,
+  .seksi-form-kontak {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .baris-dua-kontak {
+    grid-template-columns: 1fr;
+  }
+
+  .kotak-cari-pemandu,
+  .kotak-cari-pemandu input {
+    width: 100%;
+    min-width: 0;
+  }
+}
