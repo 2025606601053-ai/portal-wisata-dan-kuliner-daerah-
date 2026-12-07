@@ -52,7 +52,9 @@ body {
 /* Background gambar pantai dari folder images/ */
 .hero-pantai {
   min-height: 440px;
-  background-image: linear-gradient(rgba(15, 23, 42, 0.5), rgba(15, 23, 42, 0.6)), url("images/pantai.jpg");
+  background-image:
+    linear-gradient(rgba(15, 23, 42, 0.5), rgba(15, 23, 42, 0.6)),
+    url("images/pantai.jpg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -160,35 +162,4 @@ body {
 .ajakan-liburan h2.judul-oranye {
   font-size: 24px;
   margin-bottom: 10px;
-}
-
-.teks-ajakan {
-  color: #374151;
-  font-size: 15.5px;
-  margin-bottom: 20px;
-}
-
-.grid-sorotan {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 16px;
-}
-
-.kartu-sorotan {
-  background-color: #fff7ed;
-  border: 1px solid #fdba74;
-  border-top: 4px solid #f97316;
-  border-radius: 10px;
-  padding: 16px;
-}
-
-.kartu-sorotan h3 {
-  color: #ea580c;
-  font-size: 17px;
-  margin-bottom: 6px;
-}
-
-.kartu-sorotan p {
-  color: #4b5563;
-  font-size: 14px;
 }

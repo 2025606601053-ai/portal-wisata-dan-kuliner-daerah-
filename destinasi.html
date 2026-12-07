@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Destinasi Wisata — Portal Wisata &amp; Kuliner Daerah</title>
+    <link rel="stylesheet" href="destinasi.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <a href="index.html" class="brand-nama">Wisata &amp; Kuliner</a>
+      <ul class="nav-menu">
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="destinasi.html" class="aktif">Destinasi</a></li>
+        <li><a href="kuliner.html">Kuliner</a></li>
+        <li><a href="kontak.html">Kontak</a></li>
+      </ul>
+    </nav>
+
+    <header class="hero-destinasi">
+      <div class="hero-destinasi-konten">
+        <div class="hero-kartu">
+          <span class="label-kecil">Katalog Wisata Daerah</span>
+          <h1 class="judul-oranye">Jelajahi Destinasi Unggulan Daerah</h1>
+          <p class="subjudul-hero">
+            Temukan beragam pilihan wisata pesisir, perbukitan, air terjun, dan
+            wisata budaya lengkap dengan perkiraan tiket masuk, jam operasional,
+            serta fasilitas pengunjung.
+          </p>
+          <div class="ringkasan-statistik">
+            <div class="stat-item">
+              <span class="stat-angka" id="totalDestinasiTampil"
+                >6 Destinasi</span
+              >
+              <span class="stat-label">Pilihan Terdaftar</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-angka">4 Kategori</span>
+              <span class="stat-label"
+                >Pesisir, Alam, Budaya &amp; Keluarga</span
+              >
+            </div>
+            <div class="stat-item">
+              <span class="stat-angka">07.00 – 18.00</span>
+              <span class="stat-label">Jam Kunjungan Umum</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="wadah-utama">
+      <!-- Filter Kategori & Pencarian -->
+      <section class="panel-filter" aria-label="Filter dan pencarian destinasi">
+        <div class="kelompok-tombol-filter" id="filterKategori">
+          <button type="button" class="btn-filter aktif" data-kategori="semua">
+            Semua (6)
+          </button>
+          <button type="button" class="btn-filter" data-kategori="pesisir">
+            Pesisir &amp; Air
+          </button>
+          <button type="button" class="btn-filter" data-kategori="alam">
+            Bukit &amp; Alam
+          </button>
+          <button type="button" class="btn-filter" data-kategori="budaya">
+            Budaya
+          </button>
+          <button type="button" class="btn-filter" data-kategori="keluarga">
+            Keluarga
+          </button>
+        </div>
+
+        <div class="kotak-cari">
+          <input
+            type="search"
+            id="inputCariDestinasi"
+            placeholder="Cari nama wisata atau lokasi..."
+          />
+        </div>
+      </section>
+
+      <!-- Daftar Kartu Destinasi -->
+      <section class="grid-destinasi" id="gridDestinasi">
+        <!-- 1 -->
+        <article
+          class="kartu-destinasi"
+          data-kategori="pesisir"
+          data-nama="pantai pasir putih pesisir barat"
+          data-lokasi="kawasan pesisir selatan"
+          data-tiket="Rp15.000 / orang"
+          data-jam="06.30 - 18.30 WIB"
+          data-tips="Datang menjelang sore untuk menikmati angin laut dan panorama matahari terbenam."
+        >
+          <div>
+            <div class="bungkus-gambar">
+              <img
+                src="images/wisata-pantai.jpg"
+                alt="Pantai Pasir Putih Pesisir"
+              />
+              <span class="badge-kategori">Pesisir &amp; Air</span>
+              <span class="badge-rating">4.8 / 5</span>
+            </div>
+            <div class="isi-kartu">
+              <p class="lokasi-singkat">Kawasan Pesisir Selatan</p>
+              <h2 class="judul-kartu">Pantai Pasir Putih Pesisir</h2>
+              <p class="deskripsi-kartu">
+                Garis pantai berpasir cerah dengan deburan ombak bersahabat,
+                area santai teduh, dan spot foto tepi laut yang cocok untuk
+                liburan bersama teman maupun keluarga.
+              </p>
+              <div class="daftar-fasilitas">
+                <span class="tag-fasilitas">Area Parkir</span>
+                <span class="tag-fasilitas">Gazebo</span>
+                <span class="tag-fasilitas">Warung Kuliner</span>
+              </div>
+              <div class="info-tambahan">
+                <span>Tiket: <strong>Rp15.000</strong></span>
+                <span>Buka: <strong>06.30 – 18.30</strong></span>
+              </div>
+            </div>
+          </div>
+          <div class="isi-kartu" style="padding-top: 0; flex: 0">
+            <div class="aksi-kartu">
+              <button type="button" class="tombol-sekunder btn-detail">
+                Lihat Detail
+              </button>
+              <a href="index.html#form-pendaftaran" class="tombol-utama"
+                >Daftar Kunjungan</a
+              >
+            </div>
+          </div>
+        </article>
+
+        <!-- 2 -->
+        <article
+          class="kartu-destinasi"
+          data-kategori="alam"
+          data-nama="bukit panorama hijau dataran tinggi"
+          data-lokasi="perbukitan sejuk daerah"
+          data-tiket="Rp20.000 / orang"
+          data-jam="06.00 - 17.30 WIB"
+          data-tips="Gunakan alas kaki yang nyaman dan bawa jaket ringan karena udara cukup sejuk."
+        >
+          <div>
+            <div class="bungkus-gambar">
+              <img src="images/wisata-bukit.jpg" alt="Bukit Panorama Hijau" />
+              <span class="badge-kategori">Bukit &amp; Alam</span>
+              <span class="badge-rating">4.9 / 5</span>
+            </div>
+            <div class="isi-kartu">
+              <p class="lokasi-singkat">Perbukitan Sejuk Daerah</p>
+              <h2 class="judul-kartu">Bukit Panorama Hijau</h2>
+              <p class="deskripsi-kartu">
+                Hamparan perbukitan hijau dengan udara segar dan gardu pandang
+                terbuka yang menyuguhkan lanskap luas dari ketinggian.
+              </p>
+              <div class="daftar-fasilitas">
+                <span class="tag-fasilitas">Gardu Pandang</span>
+                <span class="tag-fasilitas">Jalur Pejalan Kaki</span>
+                <span class="tag-fasilitas">Toilet Bersih</span>
+              </div>
+              <div class="info-tambahan">
+                <span>Tiket: <strong>Rp20.000</strong></span>
+                <span>Buka: <strong>06.00 – 17.30</strong></span>
+              </div>
+            </div>
+          </div>
+          <div class="isi-kartu" style="padding-top: 0; flex: 0">
+            <div class="aksi-kartu">
+              <button type="button" class="tombol-sekunder btn-detail">
+                Lihat Detail
+              </button>
+              <a href="index.html#form-pendaftaran" class="tombol-utama"
+                >Daftar Kunjungan</a
+              >
+            </div>
+          </div>
+        </article>
+
+        <!-- 3 -->
+        <article
+          class="kartu-destinasi"
+          data-kategori="alam"
+          data-nama="air terjun lembah asri"
+          data-lokasi="kawasan hutan lindung"
+          data-tiket="Rp12.000 / orang"
+          data-jam="07.30 - 16.30 WIB"
+          data-tips="Hindari bermain terlalu dekat ke aliran deras saat hujan turun di bagian hulu."
+        >
+          <div>
+            <div class="bungkus-gambar">
+              <img
+                src="images/wisata-airterjun.jpg"
+                alt="Air Terjun Lembah Asri"
+              />
+              <span class="badge-kategori">Bukit &amp; Alam</span>
+              <span class="badge-rating">4.7 / 5</span>
+            </div>
+            <div class="isi-kartu">
+              <p class="lokasi-singkat">Kawasan Hutan Asri</p>
+              <h2 class="judul-kartu">Air Terjun Lembah Asri</h2>
+              <p class="deskripsi-kartu">
+                Aliran air jernih yang jatuh di antara pepohonan rindang,
+                menghadirkan suasana alami yang menenangkan untuk melepas penat.
+              </p>
+              <div class="daftar-fasilitas">
+                <span class="tag-fasilitas">Udara Sejuk</span>
+                <span class="tag-fasilitas">Spot Foto Alam</span>
+                <span class="tag-fasilitas">Area Istirahat</span>
+              </div>
+              <div class="info-tambahan">
+                <span>Tiket: <strong>Rp12.000</strong></span>
+                <span>Buka: <strong>07.30 – 16.30</strong></span>
+              </div>
+            </div>
+          </div>
+          <div class="isi-kartu" style="padding-top: 0; flex: 0">
+            <div class="aksi-kartu">
+              <button type="button" class="tombol-sekunder btn-detail">
+                Lihat Detail
+              </button>
+              <a href="index.html#form-pendaftaran" class="tombol-utama"
+                >Daftar Kunjungan</a
+              >
+            </div>
+          </div>
+        </article>
+
+        <!-- 4 -->
+        <article
+          class="kartu-destinasi"
+          data-kategori="budaya"
+          data-nama="kampung budaya &amp; rumah adat daerah"
+          data-lokasi="pusat warisan tradisional"
+          data-tiket="Rp10.000 / orang"
+          data-jam="08.00 - 17.00 WIB"
+          data-tips="Sangat cocok dikunjungi bersama rombongan belajar untuk mengenal tradisi lokal."
+        >
+          <div>
+            <div class="bungkus-gambar">
+              <img src="images/wisata-budaya.jpg" alt="Kampung Budaya Daerah" />
+              <span class="badge-kategori">Budaya</span>
+              <span class="badge-rating">4.8 / 5</span>
+            </div>
+            <div class="isi-kartu">
+              <p class="lokasi-singkat">Pusat Warisan Tradisional</p>
+              <h2 class="judul-kartu">Kampung Budaya Daerah</h2>
+              <p class="deskripsi-kartu">
+                Mengenal arsitektur tradisional, kerajinan tangan, serta
+                kearifan lokal masyarakat setempat dalam lingkungan yang
+                terawat.
+              </p>
+              <div class="daftar-fasilitas">
+                <span class="tag-fasilitas">Edukasi Budaya</span>
+                <span class="tag-fasilitas">Kerajinan Lokal</span>
+                <span class="tag-fasilitas">Pemandu Lokal</span>
+              </div>
+              <div class="info-tambahan">
+                <span>Tiket: <strong>Rp10.000</strong></span>
+                <span>Buka: <strong>08.00 – 17.00</strong></span>
+              </div>
+            </div>
+          </div>
+          <div class="isi-kartu" style="padding-top: 0; flex: 0">
+            <div class="aksi-kartu">
+              <button type="button" class="tombol-sekunder btn-detail">
+                Lihat Detail
+              </button>
+              <a href="index.html#form-pendaftaran" class="tombol-utama"
+                >Daftar Kunjungan</a
+              >
+            </div>
+          </div>
+        </article>
+
+        <!-- 5 -->
+        <article
+          class="kartu-destinasi"
+          data-kategori="pesisir"
+          data-nama="telaga senja &amp; dermaga wisata"
+          data-lokasi="area perairan tenang"
+          data-tiket="Rp15.000 / orang"
+          data-jam="07.00 - 18.00 WIB"
+          data-tips="Waktu terbaik berkunjung adalah pukul 16.00 WIB saat cahaya matahari mulai hangat."
+        >
+          <div>
+            <div class="bungkus-gambar">
+              <img src="images/wisata-danau.jpg" alt="Telaga Senja" />
+              <span class="badge-kategori">Pesisir &amp; Air</span>
+              <span class="badge-rating">4.6 / 5</span>
+            </div>
+            <div class="isi-kartu">
+              <p class="lokasi-singkat">Area Perairan Tenang</p>
+              <h2 class="judul-kartu">Telaga Senja</h2>
+              <p class="deskripsi-kartu">
+                Permukaan air yang tenang dengan pemandangan sekitar yang damai,
+                ideal untuk bersantai sambil menikmati suasana sore.
+              </p>
+              <div class="daftar-fasilitas">
+                <span class="tag-fasilitas">Dermaga Santai</span>
+                <span class="tag-fasilitas">Area Duduk</span>
+                <span class="tag-fasilitas">Kios Makanan</span>
+              </div>
+              <div class="info-tambahan">
+                <span>Tiket: <strong>Rp15.000</strong></span>
+                <span>Buka: <strong>07.00 – 18.00</strong></span>
+              </div>
+            </div>
+          </div>
+          <div class="isi-kartu" style="padding-top: 0; flex: 0">
+            <div class="aksi-kartu">
+              <button type="button" class="tombol-sekunder btn-detail">
+                Lihat Detail
+              </button>
+              <a href="index.html#form-pendaftaran" class="tombol-utama"
+                >Daftar Kunjungan</a
+              >
+            </div>
+          </div>
+        </article>
+
+        <!-- 6 -->
+        <article
+          class="kartu-destinasi"
+          data-kategori="keluarga"
+          data-nama="taman wisata keluarga ceria"
+          data-lokasi="kawasan ramah keluarga"
+          data-tiket="Rp15.000 / orang"
+          data-jam="08.00 - 18.00 WIB"
+          data-tips="Tersedia ruang terbuka yang luas sehingga nyaman untuk membawa anak-anak."
+        >
+          <div>
+            <div class="bungkus-gambar">
+              <img src="images/wisata-taman.jpg" alt="Taman Wisata Keluarga" />
+              <span class="badge-kategori">Keluarga</span>
+              <span class="badge-rating">4.7 / 5</span>
+            </div>
+            <div class="isi-kartu">
+              <p class="lokasi-singkat">Kawasan Ramah Keluarga</p>
+              <h2 class="judul-kartu">Taman Wisata Keluarga</h2>
+              <p class="deskripsi-kartu">
+                Ruang rekreasi terbuka dengan pepohonan teduh, jalur santai, dan
+                area berkumpul yang nyaman untuk wisata akhir pekan keluarga.
+              </p>
+              <div class="daftar-fasilitas">
+                <span class="tag-fasilitas">Ramah Anak</span>
+                <span class="tag-fasilitas">Taman Rindang</span>
+                <span class="tag-fasilitas">Mushola &amp; Parkir</span>
+              </div>
+              <div class="info-tambahan">
+                <span>Tiket: <strong>Rp15.000</strong></span>
+                <span>Buka: <strong>08.00 – 18.00</strong></span>
+              </div>
+            </div>
+          </div>
+          <div class="isi-kartu" style="padding-top: 0; flex: 0">
+            <div class="aksi-kartu">
+              <button type="button" class="tombol-sekunder btn-detail">
+                Lihat Detail
+              </button>
+              <a href="index.html#form-pendaftaran" class="tombol-utama"
+                >Daftar Kunjungan</a
+              >
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Pesan Jika Pencarian/Filter Tidak Menemukan Data -->
+      <div class="pesan-kosong" id="pesanKosong">
+        <h3>Destinasi Tidak Ditemukan</h3>
+        <p style="color: #4b5563; margin-bottom: 14px">
+          Coba gunakan kata kunci lain atau pilih kategori "Semua" untuk
+          menampilkan kembali seluruh destinasi.
+        </p>
+        <button
+          type="button"
+          class="tombol-utama"
+          id="btnResetFilter"
+          style="max-width: 180px; margin: 0 auto"
+        >
+          Reset Filter
+        </button>
+      </div>
+
+      <!-- Tabel Ringkas Perbandingan Destinasi -->
+      <section class="seksi-panduan">
+        <h2 class="judul-oranye">Ringkasan Jadwal &amp; Tiket Destinasi</h2>
+        <p>
+          Gunakan tabel ringkas berikut untuk menyesuaikan waktu perjalanan dan
+          anggaran kunjungan Anda.
+        </p>
+
+        <div class="tabel-bungkus">
+          <table class="tabel-destinasi">
+            <thead>
+              <tr>
+                <th>Nama Destinasi</th>
+                <th>Kategori</th>
+                <th>Jam Buka</th>
+                <th>Perkiraan Tiket</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Pantai Pasir Putih Pesisir</td>
+                <td>Pesisir &amp; Air</td>
+                <td>06.30 – 18.30 WIB</td>
+                <td>Rp15.000 / orang</td>
+              </tr>
+              <tr>
+                <td>Bukit Panorama Hijau</td>
+                <td>Bukit &amp; Alam</td>
+                <td>06.00 – 17.30 WIB</td>
+                <td>Rp20.000 / orang</td>
+              </tr>
+              <tr>
+                <td>Air Terjun Lembah Asri</td>
+                <td>Bukit &amp; Alam</td>
+                <td>07.30 – 16.30 WIB</td>
+                <td>Rp12.000 / orang</td>
+              </tr>
+              <tr>
+                <td>Kampung Budaya Daerah</td>
+                <td>Budaya</td>
+                <td>08.00 – 17.00 WIB</td>
+                <td>Rp10.000 / orang</td>
+              </tr>
+              <tr>
+                <td>Telaga Senja</td>
+                <td>Pesisir &amp; Air</td>
+                <td>07.00 – 18.00 WIB</td>
+                <td>Rp15.000 / orang</td>
+              </tr>
+              <tr>
+                <td>Taman Wisata Keluarga</td>
+                <td>Keluarga</td>
+                <td>08.00 – 18.00 WIB</td>
+                <td>Rp15.000 / orang</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- Modal Detail Destinasi -->
+    <div
+      class="modal-backdrop"
+      id="modalDestinasi"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalJudul"
+    >
+      <div class="modal-kotak">
+        <img src="" alt="" id="modalGambar" class="modal-gambar" />
+        <div class="modal-isi">
+          <div class="modal-header">
+            <div>
+              <p class="lokasi-singkat" id="modalLokasi"></p>
+              <h2 class="modal-judul" id="modalJudul"></h2>
+            </div>
+            <button type="button" class="btn-tutup-modal" id="btnTutupModal">
+              Tutup
+            </button>
+          </div>
+          <p id="modalDeskripsi" style="color: #374151; font-size: 14.5px"></p>
+          <ul class="modal-detail-list">
+            <li><strong>Kategori:</strong> <span id="modalKategori"></span></li>
+            <li>
+              <strong>Perkiraan Tiket:</strong> <span id="modalTiket"></span>
+            </li>
+            <li>
+              <strong>Jam Operasional:</strong> <span id="modalJam"></span>
+            </li>
+            <li>
+              <strong>Tips Kunjungan:</strong> <span id="modalTips"></span>
+            </li>
+          </ul>
+          <div class="aksi-kartu">
+            <a href="index.html#form-pendaftaran" class="tombol-utama"
+              >Lanjut Daftar Kunjungan</a
+            >
+            <a href="kuliner.html" class="tombol-sekunder"
+              >Lihat Kuliner Sekitar</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer-situs">
+      Portal Wisata &amp; Kuliner Daerah — Halaman Destinasi (<span
+        >Nabila Anggita Pasha</span
+      >)
+    </footer>
+
+    <script>
+      const tombolFilter = document.querySelectorAll(".btn-filter");
+      const kartuList = document.querySelectorAll(".kartu-destinasi");
+      const inputCari = document.getElementById("inputCariDestinasi");
+      const pesanKosong = document.getElementById("pesanKosong");
+      const totalTampil = document.getElementById("totalDestinasiTampil");
+      const btnResetFilter = document.getElementById("btnResetFilter");
+
+      let kategoriAktif = "semua";
+
+      function saringDestinasi() {
+        const kataKunci = inputCari.value.trim().toLowerCase();
+        let jumlahTerlihat = 0;
+
+        kartuList.forEach((kartu) => {
+          const kategori = kartu.dataset.kategori;
+          const nama = kartu.dataset.nama.toLowerCase();
+          const lokasi = kartu.dataset.lokasi.toLowerCase();
+
+          const cocokKategori =
+            kategoriAktif === "semua" || kategori === kategoriAktif;
+          const cocokCari =
+            nama.includes(kataKunci) || lokasi.includes(kataKunci);
+
+          if (cocokKategori && cocokCari) {
+            kartu.classList.remove("tersembunyi");
+            jumlahTerlihat++;
+          } else {
+            kartu.classList.add("tersembunyi");
+          }
+        });
+
+        totalTampil.textContent = jumlahTerlihat + " Destinasi";
+        pesanKosong.classList.toggle("tampil", jumlahTerlihat === 0);
+      }
+
+      tombolFilter.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          tombolFilter.forEach((item) => item.classList.remove("aktif"));
+          btn.classList.add("aktif");
+          kategoriAktif = btn.dataset.kategori;
+          saringDestinasi();
+        });
+      });
+
+      inputCari.addEventListener("input", saringDestinasi);
+
+      btnResetFilter.addEventListener("click", () => {
+        kategoriAktif = "semua";
+        inputCari.value = "";
+        tombolFilter.forEach((item) => {
+          item.classList.toggle("aktif", item.dataset.kategori === "semua");
+        });
+        saringDestinasi();
+      });
+
+      // Logika Modal Detail
+      const modalBackdrop = document.getElementById("modalDestinasi");
+      const btnTutupModal = document.getElementById("btnTutupModal");
+
+      document.querySelectorAll(".btn-detail").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const kartu = btn.closest(".kartu-destinasi");
+          const img = kartu.querySelector(".bungkus-gambar img");
+
+          document.getElementById("modalGambar").src = img.src;
+          document.getElementById("modalGambar").alt = img.alt;
+          document.getElementById("modalLokasi").textContent =
+            kartu.querySelector(".lokasi-singkat").textContent;
+          document.getElementById("modalJudul").textContent =
+            kartu.querySelector(".judul-kartu").textContent;
+          document.getElementById("modalDeskripsi").textContent = kartu
+            .querySelector(".deskripsi-kartu")
+            .textContent.trim();
+          document.getElementById("modalKategori").textContent =
+            kartu.querySelector(".badge-kategori").textContent;
+          document.getElementById("modalTiket").textContent =
+            kartu.dataset.tiket;
+          document.getElementById("modalJam").textContent = kartu.dataset.jam;
+          document.getElementById("modalTips").textContent = kartu.dataset.tips;
+
+          modalBackdrop.classList.add("aktif");
+        });
+      });
+
+      btnTutupModal.addEventListener("click", () => {
+        modalBackdrop.classList.remove("aktif");
+      });
+
+      modalBackdrop.addEventListener("click", (e) => {
+        if (e.target === modalBackdrop) {
+          modalBackdrop.classList.remove("aktif");
+        }
+      });
+    </script>
+  </body>
+</html>
