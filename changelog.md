@@ -1,2 +1,3 @@
 saya membuat web index (halaman beranda) mengubah tampilan gambar background , ngasih data JS ke masing masing masing halaman , dn nambahin foto foto yng diperlukan di folder image
 saya menambahkan halaman destinasi (destinasi.html dan destinasi.css), halaman kuliner (kuliner.html dan kuliner.css), serta halaman kontak (kontak.html dan kontak.css)
+saya (nurul afifah) , wayan , dan mahmoud membuat tab pemisahan berdasarkan jenis kuliner di tab kuliner lalu menambahkan tab minuman yang sebelumnya es cendol masuk ke tab kuliner bercampur dengan makanan, juga minuman lainnya yang saya kelompokan menjadi satu "tab kuliner daerah minuman".

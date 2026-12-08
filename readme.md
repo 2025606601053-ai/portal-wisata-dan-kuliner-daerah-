@@ -9,3 +9,7 @@ NOTE PENTING!
 tugas ini awalnya sudah sempurna, namun..
 seluruh anggota sebenarnya berkontribusi,tapi di projek sebelumnya saat kami mengerjakan terjadi eror yng tidak teratasi.
 maka dari itu saya membuat projek baru dengan data yang sama yang kita diskusikan bersama di kelompok sewaktu di lab, namun tidak seluruh anggota menerima undangan invit saya dikarenakan misskomunikasi sosmed anggota yang lain (sosmed offline), maka dari itu saya wakilkan dengan nabila dan saya , dengan referensi yang sama , data yang sama, dan disepakati bersama.
+
+FINISHING WEB
+
+sebagai sentuhan akhir untuk web ini ,nurul afifah, wayan, dan mahmoud berdiskusi untuk menambahkan tab minuman dan mengelompokkan nya menjadi satu tab opsi di dalam halaman kuliner, maka dari itu selesailah kontribusi sebagai tugas masing masing anggota kelompok hingga selesainya website ini sebagai pemenuhan TUGAS AKHIR MATA KULIAH WEB DESAIN yng diampu oleh dosen kita yaitu Bp. Sonianto S.T. M.T.I.
