@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kontak &amp; Pemandu — Portal Wisata &amp; Kuliner Daerah</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="kontak.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <a href="index.html" class="brand-nama">Wisata &amp; Kuliner</a>
+      <ul class="nav-menu">
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="destinasi.html">Destinasi</a></li>
+        <li><a href="kuliner.html">Kuliner</a></li>
+        <li><a href="kontak.html" class="aktif">Kontak</a></li>
+      </ul>
+    </nav>
+
+    <header class="hero-kontak">
+      <div class="hero-kontak-inner">
+        <span class="badge-kontak-hero"
+          >Layanan Pemandu &amp; Narahubung Resmi</span
+        >
+        <h1>Kontak Person &amp; Tim Pemandu Daerah</h1>
+        <p>
+          Tim pemandu wisata dan kuliner kami siap mendampingi perjalanan
+          Anda—mulai dari pemandu kuliner, destinasi wisata, pengarah bus
+          rombongan, hingga konsultan wisata.
+        </p>
+        <div class="hero-kontak-aksi">
+          <a href="#daftar-pemandu" class="tombol-utama"
+            >Lihat Daftar Pemandu</a
+          >
+          <a href="#form-kontak-pemandu" class="tombol-garis"
+            >Kirim Pesan / Request Guide</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <main class="wadah-kontak">
+      <section class="grid-info-cepat" aria-label="Informasi Layanan Utama">
+        <article class="kartu-info-cepat">
+          <span class="label-info">Tim Lapangan</span>
+          <h2>5 Pemandu Aktif</h2>
+          <p>
+            Meliputi pemandu kuliner, destinasi wisata, pengarah bus, dan
+            konsultan wisata.
+          </p>
+        </article>
+        <article class="kartu-info-cepat">
+          <span class="label-info">Jam Layanan &amp; Reservasi</span>
+          <h2>07.00 – 21.00 WIB</h2>
+          <p>
+            Respon cepat via WhatsApp untuk jadwal harian, kunjungan rombongan,
+            maupun konsultasi rute.
+          </p>
+        </article>
+        <article class="kartu-info-cepat">
+          <span class="label-info">Koordinasi Perjalanan</span>
+          <h2>Wisata &amp; Kuliner</h2>
+          <p>
+            Pendampingan terarah untuk titik kunjungan, jam operasional sentra
+            kuliner, dan armada rombongan.
+          </p>
+        </article>
+      </section>
+
+      <section id="daftar-pemandu" class="seksi-pemandu">
+        <div class="seksi-kepala">
+          <div>
+            <span class="badge-seksi">Direktori Kontak Person</span>
+            <h2>Daftar Nama Pemandu &amp; Kontak</h2>
+            <p>
+              Pilih pemandu yang sesuai dengan kebutuhan kunjungan Anda atau
+              salin nomor kontak secara instan.
+            </p>
+          </div>
+        </div>
+
+        <div class="toolbar-pemandu">
+          <div
+            class="kelompok-filter-pemandu"
+            role="group"
+            aria-label="Filter bidang pemandu"
+          >
+            <button
+              type="button"
+              class="btn-filter-pemandu aktif"
+              data-bidang="Semua"
+            >
+              Semua (5)
+            </button>
+            <button
+              type="button"
+              class="btn-filter-pemandu"
+              data-bidang="Kuliner & Budaya"
+            >
+              Pemandu Kuliner
+            </button>
+            <button
+              type="button"
+              class="btn-filter-pemandu"
+              data-bidang="Wisata & Rute"
+            >
+              Destinasi Wisata
+            </button>
+            <button
+              type="button"
+              class="btn-filter-pemandu"
+              data-bidang="Koordinasi & Rombongan"
+            >
+              Pengarah Bus &amp; Konsultan
+            </button>
+          </div>
+
+          <div class="kotak-cari-pemandu">
+            <label for="inputCariPemandu" class="sr-only"
+              >Cari nama atau nomor pemandu</label
+            >
+            <input
+              type="search"
+              id="inputCariPemandu"
+              placeholder="Cari nama, profesi, atau nomor..."
+              autocomplete="off"
+            />
+          </div>
+        </div>
+
+        <div id="gridPemandu" class="grid-pemandu"></div>
+
+        <div id="pesanKosongPemandu" class="pesan-kosong-pemandu" hidden>
+          <h3>Pemandu tidak ditemukan</h3>
+          <p>
+            Coba cari dengan nama lain atau kembalikan filter ke
+            <strong>Semua</strong>.
+          </p>
+          <button type="button" id="btnResetPemandu" class="tombol-utama">
+            Tampilkan Semua Pemandu
+          </button>
+        </div>
+      </section>
+
+      <section id="form-kontak-pemandu" class="seksi-form-kontak">
+        <div class="form-kontak-intro">
+          <span class="badge-seksi">Formulir Interaktif</span>
+          <h2>Hubungi Pemandu / Ajukan Pendampingan</h2>
+          <p>
+            Isi formulir ini untuk menghubungi pemandu tertentu, menanyakan
+            ketersediaan jadwal, atau menyusun rencana wisata &amp; kuliner
+            bersama tim.
+          </p>
+
+          <div class="kotak-panduan-kontak">
+            <h3>Alur Koordinasi Cepat</h3>
+            <ol>
+              <li>
+                Pilih pemandu tujuan pada kolom dropdown atau klik tombol
+                <strong>Hubungi via Form</strong> pada kartu pemandu.
+              </li>
+              <li>
+                Lengkapi nama, kontak balasan, tanggal rencana, dan topik
+                pertanyaan atau rute.
+              </li>
+              <li>
+                Tinjau ringkasan pesan yang tampil langsung atau buka chat
+                WhatsApp terformat.
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="form-kontak-panel">
+          <form id="formKontakPemandu" class="form-kontak" novalidate>
+            <div class="baris-dua-kontak">
+              <div class="field-kontak">
+                <label for="namaPengirimKontak">Nama Lengkap Anda</label>
+                <input
+                  type="text"
+                  id="namaPengirimKontak"
+                  name="namaPengirimKontak"
+                  placeholder="Contoh: Dina Amelia"
+                  required
+                />
+              </div>
+
+              <div class="field-kontak">
+                <label for="kontakBalasan">No. WhatsApp / Email Balasan</label>
+                <input
+                  type="text"
+                  id="kontakBalasan"
+                  name="kontakBalasan"
+                  placeholder="08xxxxxxxxxx atau nama@email.com"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="baris-dua-kontak">
+              <div class="field-kontak">
+                <label for="pemanduTujuan">Pilih Pemandu Tujuan</label>
+                <select id="pemanduTujuan" name="pemanduTujuan" required>
+                  <option value="">-- Memuat daftar pemandu... --</option>
+                </select>
+              </div>
+
+              <div class="field-kontak">
+                <label for="tanggalRencanaKontak"
+                  >Tanggal Rencana Kunjungan</label
+                >
+                <input
+                  type="date"
+                  id="tanggalRencanaKontak"
+                  name="tanggalRencanaKontak"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="baris-dua-kontak">
+              <div class="field-kontak">
+                <label for="topikLayanan">Topik Keperluan</label>
+                <select id="topikLayanan" name="topikLayanan" required>
+                  <option value="Pendampingan Wisata Daerah">
+                    Pendampingan Wisata Daerah
+                  </option>
+                  <option value="Tour & Rekomendasi Kuliner">
+                    Tour &amp; Rekomendasi Kuliner
+                  </option>
+                  <option value="Pengarah Bus & Rombongan">
+                    Pengarah Bus &amp; Rombongan
+                  </option>
+                  <option value="Konsultasi Rencana Wisata">
+                    Konsultasi Rencana Wisata
+                  </option>
+                </select>
+              </div>
+
+              <div class="field-kontak">
+                <label for="jumlahRombonganKontak"
+                  >Perkiraan Jumlah Orang</label
+                >
+                <input
+                  type="number"
+                  id="jumlahRombonganKontak"
+                  name="jumlahRombonganKontak"
+                  min="1"
+                  max="100"
+                  value="2"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="field-kontak">
+              <label for="pesanKontak">Pesan / Detail Kebutuhan</label>
+              <textarea
+                id="pesanKontak"
+                name="pesanKontak"
+                rows="4"
+                placeholder="Tuliskan destinasi yang diminati, kuliner yang ingin dicoba, kebutuhan bus/rombongan, atau konsultasi jadwal..."
+                required
+              ></textarea>
+            </div>
+
+            <div class="aksi-kontak">
+              <button type="submit" class="tombol-utama">
+                Kirim Pesan &amp; Buat Ringkasan
+              </button>
+              <button type="reset" class="tombol-sekunder" id="btnResetKontak">
+                Reset Form
+              </button>
+            </div>
+          </form>
+
+          <div
+            id="hasilKontakPemandu"
+            class="hasil-kontak"
+            aria-live="polite"
+            hidden
+          ></div>
+        </div>
+      </section>
+    </main>
+
+    <div
+      id="toastNotif"
+      class="toast-notif"
+      role="status"
+      aria-live="polite"
+      hidden
+    ></div>
+
+    <script src="js/kontak.js"></script>
+  </body>
+</html>
