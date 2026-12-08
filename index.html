@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda — Portal Wisata &amp; Kuliner Daerah</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="index.html" class="brand-nama">Wisata &amp; Kuliner</a>
+    <ul class="nav-menu">
+      <li><a href="index.html" class="aktif">Beranda</a></li>
+      <li><a href="destinasi.html">Destinasi</a></li>
+      <li><a href="kuliner.html">Kuliner</a></li>
+      <li><a href="kontak.html">Kontak</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero-pantai">
+    <div class="hero-kartu">
+      <h1 class="judul-oranye">Portal Wisata &amp; Kuliner Daerah</h1>
+      <p class="subjudul-hero">Temukan keindahan wisata daerah serta ragam kuliner khas lokal dalam satu halaman beranda.</p>
+      <a href="#form-pendaftaran" class="tombol-oranye">Daftar Pengunjung</a>
+    </div>
+  </header>
+
+  <main class="wadah-form">
+    <section class="ajakan-liburan">
+      <h2 class="judul-oranye">Saatnya Menepi &amp; Menikmati Liburan Daerah</h2>
+      <p class="teks-ajakan">
+        Lepaskan sejenak rutinitas harian dan sambut waktu santai bersama keluarga atau sahabat. Melalui portal ini, kamu bisa merencanakan perjalanan yang berkesan mulai dari menyusuri pesona alam daerah hingga mencicipi hidangan khas lokal yang menggugah selera sebelum mengisi data kunjungan di bawah.
+      </p>
+
+      <div class="grid-sorotan">
+        <article class="kartu-sorotan">
+          <h3>Suasana Segar &amp; Menenangkan</h3>
+          <p>Nikmati angin laut, panorama terbuka, dan momen berfoto seru di destinasi pilihan daerah.</p>
+        </article>
+
+        <article class="kartu-sorotan">
+          <h3>Cita Rasa Kuliner Khas</h3>
+          <p>Lengkapi perjalanan liburanmu dengan mencicipi sajian lokal autentik yang sulit ditemukan di tempat lain.</p>
+        </article>
+
+        <article class="kartu-sorotan">
+          <h3>Rencana Liburan Lebih Terarah</h3>
+          <p>Catat rencana kunjunganmu terlebih dahulu agar perjalanan bersama rombongan berjalan lebih nyaman.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="form-pendaftaran" class="kartu-form">
+      <h2 class="judul-oranye">Pendaftaran Pengunjung</h2>
+      <p>Lengkapi data kunjungan berikut sebelum menjelajah wisata dan kuliner.</p>
+
+      <form id="formKunjungan">
+        <div class="field-group">
+          <label for="namaPengunjung">Nama Pengunjung</label>
+          <span class="keterangan-isian">Keterangan: Isikan nama lengkap Anda sesuai identitas.</span>
+          <input type="text" id="namaPengunjung" name="namaPengunjung" required placeholder="Contoh: Reyza Hanafi">
+        </div>
+
+        <div class="field-group">
+          <label for="emailPengunjung">Email</label>
+          <span class="keterangan-isian">Keterangan: Masukkan alamat email untuk konfirmasi.</span>
+          <input type="email" id="emailPengunjung" name="emailPengunjung" required placeholder="nama@email.com">
+        </div>
+
+        <div class="field-group">
+          <label for="tanggalKunjungan">Tanggal Kunjungan</label>
+          <span class="keterangan-isian">Keterangan: Pilih rencana tanggal kunjungan Anda.</span>
+          <input type="date" id="tanggalKunjungan" name="tanggalKunjungan" required>
+        </div>
+
+        <div class="field-group">
+          <label for="pilihanDestinasi">Pilih Destinasi</label>
+          <span class="keterangan-isian">Keterangan: Pilih destinasi sesuai daftar wisata yang tersedia.</span>
+          <select id="pilihanDestinasi" name="pilihanDestinasi" required>
+            <option value="">-- Memuat daftar destinasi... --</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="jumlahOrang">Jumlah Pengunjung</label>
+          <span class="keterangan-isian">Keterangan: Masukkan jumlah orang yang ikut berkunjung.</span>
+          <input type="number" id="jumlahOrang" name="jumlahOrang" min="1" value="1" required>
+        </div>
+
+        <div style="margin-top: 18px;">
+          <button type="submit" class="tombol-oranye">Kirim Data</button>
+          <button type="reset" class="tombol-sekunder">Reset</button>
+        </div>
+      </form>
+
+      <div id="hasilPendaftaran" class="kotak-hasil" aria-live="polite" hidden></div>
+    </section>
+  </main>
+
+  <script src="js/form-kunjungan.js"></script>
+</body>
+</html>
