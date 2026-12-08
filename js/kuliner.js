@@ -118,6 +118,7 @@ const daftarKuliner = [
     komposisi: ["Daging sapi potong dadu", "Kluwek & bumbu rempah", "Tauge kecil & daun bawang", "Telur asin & kerupuk udang"],
     lokasi: "Sentra Kuliner Kota & Warung Legendaris",
     jamFavorit: "08.00 - 21.00 WIB"
+<<<<<<< HEAD
   },
   {
     id: "es-pisang-ijo-sulsel",
@@ -169,6 +170,8 @@ const daftarKuliner = [
     komposisi: ["Isian kenyal khas (cincau / kolang-kaling)", "Gula cair / sirup manis", "Es batu"],
     lokasi: "Sentra Jajanan & Pasar Kuliner Banten",
     jamFavorit: "10.30 - 17.30 WIB"
+=======
+>>>>>>> 66cca28b6ecf0480a517db800de0128d764b2c23
   }
 ];
 
