@@ -179,9 +179,7 @@
 
             <div class="baris-dua">
               <div class="field-tour">
-                <label for="pilihanKulinerTour"
-                  >Fokus Kuliner / Rute Tour</label
-                >
+                <label for="pilihanKulinerTour">Menu yang Ingin Dicicipi</label>
                 <select
                   id="pilihanKulinerTour"
                   name="pilihanKulinerTour"
@@ -199,7 +197,7 @@
                   name="jumlahPesertaTour"
                   min="1"
                   max="30"
-                  value="2"
+                  placeholder="Contoh: 2"
                   required
                 />
               </div>
@@ -233,8 +231,8 @@
           >
             <h3>Estimasi Paket Tour</h3>
             <p class="sub-estimasi">
-              Tarif pemandu &amp; rute cicip kuliner per peserta dihitung
-              otomatis.
+              Biaya per peserta terdiri dari harga menu ditambah biaya pemandu
+              &amp; rute cicip kuliner.
             </p>
 
             <div class="rincian-biaya">
@@ -243,12 +241,20 @@
                 <strong id="estimasiNamaKuliner">-</strong>
               </div>
               <div class="item-biaya">
-                <span>Tarif Tour / Orang</span>
-                <strong id="estimasiTarifSatuan">Rp0</strong>
+                <span>Harga Menu / Porsi</span>
+                <strong id="estimasiHargaMenu">-</strong>
+              </div>
+              <div class="item-biaya">
+                <span>Pemandu &amp; Rute / Orang</span>
+                <strong id="estimasiBiayaPemandu">-</strong>
+              </div>
+              <div class="item-biaya">
+                <span>Total per Orang</span>
+                <strong id="estimasiTarifSatuan">-</strong>
               </div>
               <div class="item-biaya">
                 <span>Jumlah Peserta</span>
-                <strong id="estimasiJumlahOrang">2 orang</strong>
+                <strong id="estimasiJumlahOrang">-</strong>
               </div>
               <div class="item-biaya total-biaya">
                 <span>Perkiraan Total</span>
@@ -484,30 +490,49 @@
       }
 
       function isiPilihanTour() {
-        selectTour.innerHTML = daftarKuliner
-          .map(
-            (item) =>
-              `<option value="${item.id}">${item.nama} (${item.kategori})</option>`,
-          )
-          .join("");
+        selectTour.innerHTML =
+          `<option value="" selected>-- Pilih menu kuliner --</option>` +
+          daftarKuliner
+            .map(
+              (item) =>
+                `<option value="${item.id}">${item.nama} (${item.kategori})</option>`,
+            )
+            .join("");
         perbaruiEstimasi();
       }
 
       function perbaruiEstimasi() {
-        const terpilih =
-          daftarKuliner.find((item) => item.id === selectTour.value) ||
-          daftarKuliner[0];
-        const jumlah = Math.max(1, Number(inputJumlahTour.value) || 1);
-        const total = (terpilih ? terpilih.tarifTour : 0) * jumlah;
+        const terpilih = daftarKuliner.find(
+          (item) => item.id === selectTour.value,
+        );
+        const jumlah = Number(inputJumlahTour.value) || 0;
+
+        let hargaMenu = 0;
+        let biayaPemandu = 0;
+        let tarifPerOrang = 0;
+
+        if (terpilih) {
+          hargaMenu = Number(terpilih.hargaLabel.replace(/\D/g, ""));
+          tarifPerOrang = terpilih.tarifTour;
+          biayaPemandu = tarifPerOrang - hargaMenu;
+        }
+
+        const total = tarifPerOrang * jumlah;
 
         document.getElementById("estimasiNamaKuliner").textContent = terpilih
           ? terpilih.nama
           : "-";
+        document.getElementById("estimasiHargaMenu").textContent = terpilih
+          ? formatRupiah(hargaMenu)
+          : "-";
+        document.getElementById("estimasiBiayaPemandu").textContent = terpilih
+          ? formatRupiah(biayaPemandu)
+          : "-";
         document.getElementById("estimasiTarifSatuan").textContent = terpilih
-          ? formatRupiah(terpilih.tarifTour)
-          : "Rp0";
+          ? formatRupiah(tarifPerOrang)
+          : "-";
         document.getElementById("estimasiJumlahOrang").textContent =
-          jumlah + " orang";
+          jumlah > 0 ? jumlah + " orang" : "-";
         document.getElementById("estimasiTotalBiaya").textContent =
           formatRupiah(total);
       }
@@ -646,18 +671,18 @@
           .value.trim();
         const tanggal = document.getElementById("tanggalTourKuliner").value;
         const sesi = document.getElementById("sesiTourKuliner").value;
-        const jumlah = Math.max(1, Number(inputJumlahTour.value) || 1);
+        const jumlah = Number(inputJumlahTour.value) || 0;
         const catatan = document
           .getElementById("catatanAlergiTour")
           .value.trim();
-        const terpilih =
-          daftarKuliner.find((item) => item.id === selectTour.value) ||
-          daftarKuliner[0];
+        const terpilih = daftarKuliner.find(
+          (item) => item.id === selectTour.value,
+        );
 
-        if (!nama || !kontak || !tanggal) {
+        if (!nama || !kontak || !tanggal || !terpilih || jumlah < 1) {
           hasilTour.className = "hasil-tour error";
           hasilTour.innerHTML =
-            "<strong>Lengkapi data wajib:</strong> Nama, No. WhatsApp/Email, dan Tanggal Tour harus diisi.";
+            "<strong>Lengkapi data wajib:</strong> Nama, No. WhatsApp/Email, Tanggal Tour, Menu Kuliner, dan Jumlah Peserta harus diisi.";
           hasilTour.hidden = false;
           return;
         }
@@ -668,7 +693,7 @@
           <strong>Pendaftaran Tour Kuliner Tercatat</strong>
           <ul>
             <li>Peserta: ${nama} (${jumlah} orang)</li>
-            <li>Fokus Menu: ${terpilih.nama} — ${sesi}</li>
+           <li>Menu Pilihan: ${terpilih.nama} — ${sesi}</li>
             <li>Tanggal: ${tanggal}</li>
             <li>Perkiraan Biaya: ${formatRupiah(totalBiaya)}</li>
             ${catatan ? `<li>Catatan: ${catatan}</li>` : ""}
