@@ -93,7 +93,7 @@
         </div>
 
         <p id="infoJumlahKuliner" class="info-jumlah">
-          Menampilkan 8 kuliner pilihan
+          Menampilkan 6 kuliner pilihan
         </p>
       </section>
 
@@ -330,6 +330,362 @@
       </div>
     </div>
 
-    <script src="js/kuliner.js"></script>
+    <script>
+      const daftarKuliner = [
+        {
+          id: "gudeg-jogja",
+          nama: "Gudeg Khas Daerah",
+          daerah: "Yogyakarta & Sekitarnya",
+          kategori: "Makanan Berat",
+          hargaLabel: "Rp25.000",
+          tarifTour: 45000,
+          gambar: "images/gudeg-jogja.jpg",
+          ringkasan: "Olahan nangka muda manis gurih dengan krecek dan santan.",
+          cerita:
+            "Disajikan hangat bersama nasi, ayam kampung, telur pindang, dan sambal goreng krecek yang memberi sentuhan pedas lembut.",
+          komposisi: [
+            "Nangka muda",
+            "Santan",
+            "Sambal krecek",
+            "Telur pindang",
+          ],
+          lokasi: "Sentra Kuliner Pagi & Malam",
+          jamFavorit: "07.00 - 21.00 WIB",
+        },
+        {
+          id: "pempek-palembang",
+          nama: "Pempek & Kuah Cuko",
+          daerah: "Sumatera Selatan",
+          kategori: "Makanan Berat",
+          hargaLabel: "Rp20.000",
+          tarifTour: 40000,
+          gambar: "images/pempek-palembang.jpg",
+          ringkasan:
+            "Olahan ikan gurih kenyal disiram kuah cuko asam manis pedas.",
+          cerita:
+            "Cocok disantap saat siang atau sore hari dengan irisan timun segar dan ebi sangrai.",
+          komposisi: [
+            "Daging ikan",
+            "Tepung tapioka",
+            "Kuah cuko",
+            "Timun segar",
+          ],
+          lokasi: "Pusat Jajanan Kota",
+          jamFavorit: "10.00 - 20.00 WIB",
+        },
+        {
+          id: "klepon-ketan",
+          nama: "Klepon Ketan",
+          daerah: "Jawa & Nusantara",
+          kategori: "Camilan & Jajanan",
+          hargaLabel: "Rp10.000",
+          tarifTour: 25000,
+          gambar: "images/klepon-ketan.jpg",
+          ringkasan:
+            "Bola tepung ketan berisi gula merah cair dengan taburan kelapa.",
+          cerita:
+            "Jajanan tradisional ringan yang pas dijadikan teman minum teh atau kopi saat santai.",
+          komposisi: [
+            "Tepung ketan",
+            "Gula merah",
+            "Kelapa parut",
+            "Daun pandan",
+          ],
+          lokasi: "Pasar Tradisional Pagi",
+          jamFavorit: "06.30 - 11.00 WIB",
+        },
+        {
+          id: "es-dawet-ayu",
+          nama: "Es Dawet Tradisional",
+          daerah: "Jawa Tengah",
+          kategori: "Minuman & Penutup",
+          hargaLabel: "Rp12.000",
+          tarifTour: 30000,
+          gambar: "images/es-dawet--ayu.webp",
+          ringkasan:
+            "Minuman dingin kenyal berkuah santan gurih dan gula aren.",
+          cerita:
+            "Perpaduan butiran dawet lembut, santan segar, dan manisnya gula aren cair yang menyegarkan saat cuaca terik.",
+          komposisi: [
+            "Butiran dawet",
+            "Santan matang",
+            "Gula aren cair",
+            "Es serut",
+          ],
+          lokasi: "Alun-Alun & Pusat Kuliner",
+          jamFavorit: "09.30 - 17.00 WIB",
+        },
+        {
+          id: "wedang-ronde",
+          nama: "Wedang Ronde Hangat",
+          daerah: "Jawa Tengah & DIY",
+          kategori: "Minuman & Penutup",
+          hargaLabel: "Rp15.000",
+          tarifTour: 32000,
+          gambar: "images/wedang-ronde.jpg",
+          ringkasan:
+            "Minuman jahe hangat berisi bola ketan isian kacang dan kolang-kaling.",
+          cerita:
+            "Pilihan minuman malam yang menghangatkan tubuh dengan aroma jahe alami, kacang sangrai, serta isian kenyal.",
+          komposisi: [
+            "Kuah jahe hangat",
+            "Bola ketan isi kacang",
+            "Kolang-kaling",
+            "Kacang tanah",
+          ],
+          lokasi: "Lapak Kuliner Malam",
+          jamFavorit: "17.30 - 22.30 WIB",
+        },
+        {
+          id: "es-campur-daerah",
+          nama: "Es Campur Nusantara",
+          daerah: "Berbagai Daerah",
+          kategori: "Minuman & Penutup",
+          hargaLabel: "Rp16.000",
+          tarifTour: 35000,
+          gambar: "images/es-campur-daerah.jpg",
+          ringkasan:
+            "Isian segar alpukat, cincau, mutiara, dan sirup manis dingin.",
+          cerita:
+            "Minuman penutup menyegarkan yang memadukan tekstur kenyal dan lembut dengan sirup manis serta susu kental.",
+          komposisi: [
+            "Cincau hitam",
+            "Alpukat & mutiara",
+            "Sirup & susu",
+            "Es serut",
+          ],
+          lokasi: "Kawasan Wisata Kuliner",
+          jamFavorit: "11.00 - 20.00 WIB",
+        },
+      ];
+
+      const gridKuliner = document.getElementById("gridKuliner");
+      const infoJumlah = document.getElementById("infoJumlahKuliner");
+      const pesanKosong = document.getElementById("pesanKosongKuliner");
+      const btnResetFilter = document.getElementById("btnResetFilter");
+      const inputCari = document.getElementById("inputCariKuliner");
+      const tombolFilter = document.querySelectorAll(".btn-filter");
+
+      const selectTour = document.getElementById("pilihanKulinerTour");
+      const inputJumlahTour = document.getElementById("jumlahPesertaTour");
+      const formTour = document.getElementById("formTourKuliner");
+      const hasilTour = document.getElementById("hasilTourKuliner");
+
+      const modalBackdrop = document.getElementById("modalKuliner");
+      const btnTutupModal = document.getElementById("tutupModalKuliner");
+      const btnTutupBawah = document.getElementById("btnTutupBawah");
+      const btnPilihUntukTour = document.getElementById("btnPilihUntukTour");
+
+      let kategoriAktif = "Semua";
+      let menuModalAktif = null;
+
+      function formatRupiah(angka) {
+        return "Rp" + Number(angka || 0).toLocaleString("id-ID");
+      }
+
+      function isiPilihanTour() {
+        selectTour.innerHTML = daftarKuliner
+          .map(
+            (item) =>
+              `<option value="${item.id}">${item.nama} (${item.kategori})</option>`,
+          )
+          .join("");
+        perbaruiEstimasi();
+      }
+
+      function perbaruiEstimasi() {
+        const terpilih =
+          daftarKuliner.find((item) => item.id === selectTour.value) ||
+          daftarKuliner[0];
+        const jumlah = Math.max(1, Number(inputJumlahTour.value) || 1);
+        const total = (terpilih ? terpilih.tarifTour : 0) * jumlah;
+
+        document.getElementById("estimasiNamaKuliner").textContent = terpilih
+          ? terpilih.nama
+          : "-";
+        document.getElementById("estimasiTarifSatuan").textContent = terpilih
+          ? formatRupiah(terpilih.tarifTour)
+          : "Rp0";
+        document.getElementById("estimasiJumlahOrang").textContent =
+          jumlah + " orang";
+        document.getElementById("estimasiTotalBiaya").textContent =
+          formatRupiah(total);
+      }
+
+      function bukaModalKuliner(item) {
+        menuModalAktif = item;
+        document.getElementById("modalGambarKuliner").src = item.gambar;
+        document.getElementById("modalGambarKuliner").alt = item.nama;
+        document.getElementById("modalKategoriKuliner").textContent =
+          item.kategori;
+        document.getElementById("modalDaerahKuliner").textContent = item.daerah;
+        document.getElementById("modalHargaKuliner").textContent =
+          item.hargaLabel;
+        document.getElementById("modalJudulKuliner").textContent = item.nama;
+        document.getElementById("modalDeskripsiSingkat").textContent =
+          item.ringkasan;
+        document.getElementById("modalCeritaKuliner").textContent = item.cerita;
+        document.getElementById("modalLokasiKuliner").textContent = item.lokasi;
+        document.getElementById("modalJamKuliner").textContent =
+          item.jamFavorit;
+
+        document.getElementById("modalKomposisiKuliner").innerHTML =
+          item.komposisi.map((bahan) => `<li>${bahan}</li>`).join("");
+
+        modalBackdrop.hidden = false;
+      }
+
+      function tutupModalKuliner() {
+        modalBackdrop.hidden = true;
+        menuModalAktif = null;
+      }
+
+      function renderKuliner() {
+        const kata = inputCari.value.trim().toLowerCase();
+        const hasil = daftarKuliner.filter((item) => {
+          const cocokKategori =
+            kategoriAktif === "Semua" || item.kategori === kategoriAktif;
+          const teksGabungan = [
+            item.nama,
+            item.daerah,
+            item.kategori,
+            item.ringkasan,
+            ...item.komposisi,
+          ]
+            .join(" ")
+            .toLowerCase();
+          const cocokCari = !kata || teksGabungan.includes(kata);
+          return cocokKategori && cocokCari;
+        });
+
+        gridKuliner.innerHTML = "";
+
+        hasil.forEach((item) => {
+          const kartu = document.createElement("article");
+          kartu.className = "kartu-kuliner";
+          kartu.tabIndex = 0;
+          kartu.innerHTML = `
+            <div class="kartu-kuliner-media">
+              <img src="${item.gambar}" alt="${item.nama}" />
+              <span class="tag-kategori">${item.kategori}</span>
+            </div>
+            <div class="kartu-kuliner-isi">
+              <p class="kartu-daerah">${item.daerah}</p>
+              <h2>${item.nama}</h2>
+              <p class="kartu-ringkasan">${item.ringkasan}</p>
+              <div class="kartu-footer">
+                <span class="kartu-harga">${item.hargaLabel}</span>
+                <span class="link-detail-hint">Lihat detail</span>
+              </div>
+            </div>
+          `;
+
+          kartu.addEventListener("click", () => bukaModalKuliner(item));
+          kartu.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              bukaModalKuliner(item);
+            }
+          });
+
+          gridKuliner.appendChild(kartu);
+        });
+
+        infoJumlah.textContent =
+          kategoriAktif === "Semua"
+            ? `Menampilkan ${hasil.length} kuliner pilihan`
+            : `Menampilkan ${hasil.length} menu pada kategori ${kategoriAktif}`;
+        pesanKosong.hidden = hasil.length > 0;
+      }
+
+      tombolFilter.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          tombolFilter.forEach((item) => item.classList.remove("aktif"));
+          btn.classList.add("aktif");
+          kategoriAktif = btn.dataset.kategori;
+          renderKuliner();
+        });
+      });
+
+      inputCari.addEventListener("input", renderKuliner);
+
+      btnResetFilter.addEventListener("click", () => {
+        kategoriAktif = "Semua";
+        inputCari.value = "";
+        tombolFilter.forEach((btn) =>
+          btn.classList.toggle("aktif", btn.dataset.kategori === "Semua"),
+        );
+        renderKuliner();
+      });
+
+      selectTour.addEventListener("change", perbaruiEstimasi);
+      inputJumlahTour.addEventListener("input", perbaruiEstimasi);
+
+      btnPilihUntukTour.addEventListener("click", () => {
+        if (menuModalAktif) {
+          selectTour.value = menuModalAktif.id;
+          perbaruiEstimasi();
+          tutupModalKuliner();
+          document
+            .getElementById("form-tour-kuliner")
+            .scrollIntoView({ behavior: "smooth" });
+        }
+      });
+
+      btnTutupModal.addEventListener("click", tutupModalKuliner);
+      btnTutupBawah.addEventListener("click", tutupModalKuliner);
+      modalBackdrop.addEventListener("click", (e) => {
+        if (e.target === modalBackdrop) tutupModalKuliner();
+      });
+
+      formTour.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nama = document.getElementById("namaPesertaTour").value.trim();
+        const kontak = document
+          .getElementById("kontakPesertaTour")
+          .value.trim();
+        const tanggal = document.getElementById("tanggalTourKuliner").value;
+        const sesi = document.getElementById("sesiTourKuliner").value;
+        const jumlah = Math.max(1, Number(inputJumlahTour.value) || 1);
+        const catatan = document
+          .getElementById("catatanAlergiTour")
+          .value.trim();
+        const terpilih =
+          daftarKuliner.find((item) => item.id === selectTour.value) ||
+          daftarKuliner[0];
+
+        if (!nama || !kontak || !tanggal) {
+          hasilTour.className = "hasil-tour error";
+          hasilTour.innerHTML =
+            "<strong>Lengkapi data wajib:</strong> Nama, No. WhatsApp/Email, dan Tanggal Tour harus diisi.";
+          hasilTour.hidden = false;
+          return;
+        }
+
+        const totalBiaya = terpilih.tarifTour * jumlah;
+        hasilTour.className = "hasil-tour sukses";
+        hasilTour.innerHTML = `
+          <strong>Pendaftaran Tour Kuliner Tercatat</strong>
+          <ul>
+            <li>Peserta: ${nama} (${jumlah} orang)</li>
+            <li>Fokus Menu: ${terpilih.nama} — ${sesi}</li>
+            <li>Tanggal: ${tanggal}</li>
+            <li>Perkiraan Biaya: ${formatRupiah(totalBiaya)}</li>
+            ${catatan ? `<li>Catatan: ${catatan}</li>` : ""}
+          </ul>
+        `;
+        hasilTour.hidden = false;
+      });
+
+      formTour.addEventListener("reset", () => {
+        setTimeout(() => {
+          perbaruiEstimasi();
+          hasilTour.hidden = true;
+        }, 0);
+      });
+
+      isiPilihanTour();
+      renderKuliner();
+    </script>
   </body>
 </html>
